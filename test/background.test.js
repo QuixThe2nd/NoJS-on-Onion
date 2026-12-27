@@ -36,6 +36,7 @@ for (const [name, readStorage] of [
 	['nothing saved (fresh install)', async () => ({})],
 	['empty whitelist', async () => ({whitelist: ''})],
 	['only other hosts whitelisted', async () => ({whitelist: `${OTHER}\nnot${HOST}`})],
+	['the text "undefined" saved by an older version', async () => ({whitelist: 'undefined'})],
 	['storage read fails', async () => { throw new Error('storage unavailable'); }]
 ]) {
 	test(`blocks scripts: ${name}`, async () => {

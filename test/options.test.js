@@ -36,3 +36,8 @@ test('box is empty when nothing is saved', async () => {
 test('box shows the saved whitelist', async () => {
 	assert.equal(await boxText({whitelist: 'a.test\nb.test'}), 'a.test\nb.test');
 });
+
+test('the text "undefined" saved by an older version is shown as empty', async () => {
+	assert.equal(await boxText({whitelist: 'undefined'}), '');
+	assert.equal(await boxText({whitelist: 'undefined\na.test'}), 'undefined\na.test');
+});

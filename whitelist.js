@@ -1,7 +1,8 @@
 // Returns the saved whitelist, one hostname per line.
 async function savedWhitelist() {
 	const {whitelist} = await browser.storage.local.get('whitelist');
-	return whitelist || '';
+	// Older versions could save the text "undefined" for an empty whitelist.
+	return !whitelist || whitelist === 'undefined' ? '' : whitelist;
 }
 
 function hostnames(whitelist) {
