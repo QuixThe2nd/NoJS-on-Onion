@@ -19,6 +19,7 @@ async function load() {
 	}
 	if (thisLoad !== latestLoad) return; // A newer load has started.
 
+	button.disabled = false;
 	whitelist = whitelist.replace(/\r\n?/g, '\n'); // The box does this too.
 	if (whitelist === shown) return;
 	if (box.value !== shown && box.value !== whitelist) {

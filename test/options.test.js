@@ -183,3 +183,11 @@ test('an old read that finishes late does not replace a newer one', async () => 
 	await settle();
 	assert.equal(page.box.value, 'new.test');
 });
+
+test('an unread whitelist cannot be overwritten', async () => {
+	const page = await open({whitelist: 'a.test'}, {get: async () => { throw new Error('storage unavailable'); }});
+	assert.match(page.message(), /could not/i);
+	page.save();
+	await settle();
+	assert.equal(page.stored.whitelist, 'a.test');
+});
