@@ -6,7 +6,8 @@ const vm = require('node:vm');
 
 const HOST = 'test.onion';
 const OTHER = 'other.onion';
-const source = readFileSync(path.join(__dirname, '..', 'background.js'), 'utf8');
+const read = file => readFileSync(path.join(__dirname, '..', file), 'utf8');
+const manifest = JSON.parse(read('manifest.json'));
 
 // Returns the headers Firefox would apply: the ones the listener resolves to,
 // or the original ones if it throws or resolves to nothing.
@@ -16,7 +17,8 @@ async function appliedHeaders(readStorage) {
 		storage: {local: {get: readStorage}},
 		webRequest: {onHeadersReceived: {addListener: fn => { listener = fn; }}}
 	};
-	vm.runInNewContext(source, {browser, URL, console: {error() {}}});
+	const context = vm.createContext({browser, URL, console: {error() {}}});
+	for (const file of manifest.background.scripts) vm.runInContext(read(file), context, {filename: file});
 
 	const responseHeaders = [{name: 'Content-Type', value: 'text/html'}];
 	let result;

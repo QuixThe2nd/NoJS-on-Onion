@@ -4,7 +4,9 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 
-const source = readFileSync(path.join(__dirname, '..', 'options.js'), 'utf8');
+const read = file => readFileSync(path.join(__dirname, '..', file), 'utf8');
+const html = read('options.html');
+const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(([, file]) => file);
 
 // Returns the text in the whitelist box once the options page has loaded.
 async function boxText(stored) {
@@ -19,7 +21,8 @@ async function boxText(stored) {
 		addEventListener: (type, fn) => { if (type === 'DOMContentLoaded') onLoad = fn; }
 	};
 	const browser = {storage: {local: {get: async () => stored}}};
-	vm.runInNewContext(source, {browser, document, console});
+	const context = vm.createContext({browser, document, console});
+	for (const file of scripts) vm.runInContext(read(file), context, {filename: file});
 
 	onLoad();
 	await new Promise(setImmediate);

@@ -12,8 +12,8 @@ function save_options() {
 }
 
 function restore_options() {
-	browser.storage.local.get('whitelist').then(data => {
-		whitelist.value = data.whitelist || '';
+	savedWhitelist().then(saved => {
+		whitelist.value = saved;
 	}, onError);
 }
 

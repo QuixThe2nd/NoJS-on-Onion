@@ -5,7 +5,7 @@
 	"description": "Disables JavaScript on .onion domains",
 	"permissions": ["webRequest", "webRequestBlocking", "*://*.onion/*", "storage"],
 	"background": {
-		"scripts": ["background.js"]
+		"scripts": ["whitelist.js", "background.js"]
 	},
 	"options_ui": {
 		"page": "options.html"
