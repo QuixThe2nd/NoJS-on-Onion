@@ -76,3 +76,30 @@ test("blocking keeps the site's own policies and adds one more", async () => {
 test('headers of a whitelisted host are untouched', async () => {
 	assert.deepEqual(await appliedHeaders(async () => ({whitelist: HOST}), siteHeaders), siteHeaders);
 });
+
+// Firefox caches the headers set by the add-on, with policies joined into one header.
+function cache(headers) {
+	const isPolicy = ({name}) => name.toLowerCase() === 'content-security-policy';
+	const value = headers.filter(isPolicy).map(({value}) => value).join(', ');
+	return [...headers.filter(header => !isPolicy(header)), ...value ? [{name: 'content-security-policy', value}] : []];
+}
+
+for (const [name, headers] of [['with its own policies', siteHeaders], ['without a policy', siteHeaders.slice(0, 1)]]) {
+	test(`a page ${name} that was cached while blocked gets its own headers back once allowed`, async () => {
+		const cached = cache(await appliedHeaders(async () => ({}), headers));
+		assert.ok(blocksScripts(cached));
+		assert.deepEqual(await appliedHeaders(async () => ({whitelist: HOST}), cached), cache(headers));
+	});
+}
+
+test('a cached page that is still blocked does not collect more policies', async () => {
+	const once = cache(await appliedHeaders(async () => ({}), siteHeaders));
+	assert.deepEqual(cache(await appliedHeaders(async () => ({}), once)), once);
+});
+
+test("a site's own script-src 'none' still applies when the site is allowed", async () => {
+	for (const value of ["script-src 'none'", "script-src 'none'; object-src 'none'", "script-src 'none'; object-src 'none';"]) {
+		const headers = [{name: 'Content-Security-Policy', value}];
+		assert.deepEqual(await appliedHeaders(async () => ({whitelist: HOST}), headers), headers);
+	}
+});
