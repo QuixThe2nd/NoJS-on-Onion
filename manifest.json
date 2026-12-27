@@ -1,18 +1,29 @@
 {
 	"manifest_version": 2,
 	"name": "NoJS on Onion",
-	"version": "1.0.2",
+	"version": "1.1",
 	"description": "Disables JavaScript on .onion domains",
+	"icons": {
+		"48": "icons/icon-48.png"
+	},
 	"permissions": ["webRequest", "webRequestBlocking", "*://*.onion/*", "storage"],
 	"background": {
-		"scripts": ["background.js"]
+		"scripts": ["whitelist.js", "background.js", "button.js"]
+	},
+	"browser_action": {
+		"default_icon": "icons/icon-48.png",
+		"default_title": "NoJS on Onion"
 	},
 	"options_ui": {
-		"page": "options.html"
+		"page": "options.html",
+		"browser_style": false
 	},
 	"browser_specific_settings": {
 		"gecko": {
-			"id": "{4354d979-4893-40ed-adb6-8ea1a27cca19}"
+			"id": "{4354d979-4893-40ed-adb6-8ea1a27cca19}",
+			"data_collection_permissions": {
+				"required": ["none"]
+			}
 		}
 	}
 }

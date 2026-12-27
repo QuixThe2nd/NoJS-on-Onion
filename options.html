@@ -1,12 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
-		<title>NoJS Options</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>NoJS on Onion</title>
+		<link rel="stylesheet" href="options.css" />
 	</head>
 	<body>
-		<h1>Whitelisted Hostnames</h1>
-		<textarea id="whitelist" rows="10" cols="50"></textarea><br />
-		<button id="save">Save</button>
+		<h1>NoJS on Onion</h1>
+		<p id="help">JavaScript is blocked on every .onion site except the ones listed here. Enter one hostname per line, such as example.onion. List subdomains separately.</p>
+		<label for="whitelist">Allowed hostnames</label>
+		<textarea id="whitelist" rows="10" wrap="off" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="help"></textarea>
+		<button id="save" autocomplete="off" disabled>Save</button>
+		<p id="message" role="status"></p>
+		<script src="whitelist.js"></script>
 		<script src="options.js"></script>
 	</body>
 </html>
