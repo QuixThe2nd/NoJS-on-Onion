@@ -1,15 +1,10 @@
 browser.webRequest.onHeadersReceived.addListener(
 	async details => {
-		if (!(await isWhitelisted(new URL(details.url).hostname))) {
-			let newHeaders = details.responseHeaders.filter(header => {
-				return header.name.toLowerCase() !== 'content-security-policy';
-			});
-			newHeaders.push({
-				name: 'Content-Security-Policy',
-				value: "script-src 'none'; object-src 'none';"
-			});
-			return {responseHeaders: newHeaders};
-		}
+		if (await isWhitelisted(new URL(details.url).hostname)) return;
+
+		// Firefox enforces every policy, so the site's own ones still apply.
+		const policy = {name: 'Content-Security-Policy', value: "script-src 'none'; object-src 'none';"};
+		return {responseHeaders: [...details.responseHeaders, policy]};
 	},
 	{urls: ['*://*.onion/*']},
 	['blocking', 'responseHeaders']

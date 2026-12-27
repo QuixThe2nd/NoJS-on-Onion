@@ -11,7 +11,7 @@ const manifest = JSON.parse(read('manifest.json'));
 
 // Returns the headers Firefox would apply: the ones the listener resolves to,
 // or the original ones if it throws or resolves to nothing.
-async function appliedHeaders(readStorage) {
+async function appliedHeaders(readStorage, responseHeaders = [{name: 'Content-Type', value: 'text/html'}]) {
 	let listener;
 	const browser = {
 		storage: {local: {get: readStorage}},
@@ -20,12 +20,11 @@ async function appliedHeaders(readStorage) {
 	const context = vm.createContext({browser, URL, console: {error() {}}});
 	for (const file of manifest.background.scripts) vm.runInContext(read(file), context, {filename: file});
 
-	const responseHeaders = [{name: 'Content-Type', value: 'text/html'}];
 	let result;
 	try {
-		result = await listener({url: `http://${HOST}/page`, responseHeaders});
+		result = await listener({url: `http://${HOST}/page`, responseHeaders: structuredClone(responseHeaders)});
 	} catch {}
-	return result?.responseHeaders ?? responseHeaders;
+	return structuredClone(result?.responseHeaders ?? responseHeaders);
 }
 
 const blocksScripts = headers => headers.some(({name, value}) =>
@@ -55,3 +54,25 @@ for (const [name, whitelist] of [
 		assert.ok(!blocksScripts(await appliedHeaders(async () => ({whitelist}))));
 	});
 }
+
+const siteHeaders = [
+	{name: 'Content-Type', value: 'text/html'},
+	{name: 'content-security-policy', value: "img-src 'none'; script-src 'self'"},
+	{name: 'Content-Security-Policy', value: 'frame-src https://example.com'},
+	{name: 'Content-Security-Policy-Report-Only', value: "style-src 'none'"}
+];
+
+test("blocking keeps the site's own policies and adds one more", async () => {
+	const headers = await appliedHeaders(async () => ({}), siteHeaders);
+	const isSiteHeader = header => siteHeaders.some(({name, value}) => name === header.name && value === header.value);
+	assert.deepEqual(headers.filter(isSiteHeader), siteHeaders);
+
+	const added = headers.filter(header => !isSiteHeader(header));
+	assert.equal(added.length, 1);
+	assert.ok(blocksScripts(added));
+	assert.ok(added[0].value.includes("object-src 'none'"));
+});
+
+test('headers of a whitelisted host are untouched', async () => {
+	assert.deepEqual(await appliedHeaders(async () => ({whitelist: HOST}), siteHeaders), siteHeaders);
+});
