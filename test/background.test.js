@@ -103,3 +103,9 @@ test("a site's own script-src 'none' still applies when the site is allowed", as
 		assert.deepEqual(await appliedHeaders(async () => ({whitelist: HOST}), headers), headers);
 	}
 });
+
+test('the icons in the manifest exist', () => {
+	const files = Object.values(manifest.icons ?? {}).concat(manifest.browser_action?.default_icon ?? []);
+	assert.ok(manifest.icons?.['48']);
+	for (const file of files) assert.ok(read(file).length > 0, file);
+});

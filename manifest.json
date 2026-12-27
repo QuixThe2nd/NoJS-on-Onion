@@ -3,6 +3,9 @@
 	"name": "NoJS on Onion",
 	"version": "1.0.2",
 	"description": "Disables JavaScript on .onion domains",
+	"icons": {
+		"48": "icons/icon-48.png"
+	},
 	"permissions": ["webRequest", "webRequestBlocking", "*://*.onion/*", "storage"],
 	"background": {
 		"scripts": ["whitelist.js", "background.js"]
