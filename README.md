@@ -12,7 +12,9 @@ Blocking is on as soon as you install it. If the list of allowed sites can't be 
 
 ## Allow a site
 
-Some sites don't work without JavaScript. To allow one:
+Some sites don't work without JavaScript. Click the toolbar button to allow the site you are on, and click again to block it. The button shows whether scripts are blocked or allowed.
+
+You can also edit the list by hand:
 
 1. Open the add-on's settings from the Firefox add-ons page.
 2. Add the site's hostname on its own line, such as `example.onion`. Leave out `http://` and anything after the name.
@@ -24,8 +26,7 @@ Each hostname is matched exactly, so list subdomains separately.
 
 - Firefox must already be set up to open `.onion` sites through Tor. The add-on does not include Tor.
 - Blocking scripts does not make you anonymous. For strong privacy, use [Tor Browser](https://www.torproject.org/).
-- Use version 1.0.2 or later. Earlier versions did not block scripts.
-- On blocked pages, the add-on replaces the site's own Content Security Policy header.
+- The toolbar button needs version 1.1 or later. Versions before 1.0.2 did not block scripts.
 
 ## You might also like
 
