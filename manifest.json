@@ -1,7 +1,7 @@
 {
 	"manifest_version": 2,
 	"name": "NoJS on Onion",
-	"version": "1.0.2",
+	"version": "1.1",
 	"description": "Disables JavaScript on .onion domains",
 	"icons": {
 		"48": "icons/icon-48.png"
@@ -20,7 +20,10 @@
 	},
 	"browser_specific_settings": {
 		"gecko": {
-			"id": "{4354d979-4893-40ed-adb6-8ea1a27cca19}"
+			"id": "{4354d979-4893-40ed-adb6-8ea1a27cca19}",
+			"data_collection_permissions": {
+				"required": ["none"]
+			}
 		}
 	}
 }
