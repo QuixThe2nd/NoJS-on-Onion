@@ -1,0 +1,39 @@
+:root {
+	color-scheme: light dark;
+}
+
+body {
+	max-width: 40rem;
+	margin: 0 auto;
+	padding: 1rem;
+	font: 1rem/1.5 system-ui, sans-serif;
+}
+
+h1 {
+	margin: 0;
+	font-size: 1.5rem;
+}
+
+label {
+	display: block;
+	font-weight: 600;
+}
+
+textarea {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0.25rem 0 0.75rem;
+	padding: 0.5rem;
+	font: 1rem/1.5 monospace;
+	resize: vertical;
+}
+
+button {
+	padding: 0.4rem 1.25rem;
+	font: inherit;
+}
+
+#message {
+	min-height: 1.5em;
+}
