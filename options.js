@@ -13,7 +13,7 @@ function save_options() {
 
 function restore_options() {
 	browser.storage.local.get('whitelist').then(data => {
-		whitelist.value = data.whitelist;
+		whitelist.value = data.whitelist || '';
 	}, onError);
 }
 
